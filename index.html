@@ -175,7 +175,6 @@ html[dir=rtl] .pn{text-align:right}
 .refs a{display:inline-block;font-size:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:.45rem;padding:0 .4em;margin:.15rem 0 0;margin-inline-end:.35rem;overflow-wrap:anywhere;text-decoration:none}
 .refs a:hover{border-color:var(--maj);background:var(--maj-tint)}
 .src{font-size:.86rem;color:var(--muted);margin:1rem 0 .4rem}
-.src a{margin-inline-end:.5rem}
 /* What a reader does next: ask Khadija about this product, share it, or fold it away. */
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid var(--line)}
 .ask{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:.3rem;padding-inline-end:1.15rem;border-radius:999px;background:var(--wa);color:#fff;font-weight:650;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px -10px rgba(12,90,45,.8)}
@@ -337,11 +336,6 @@ html[dir] #cats{-webkit-mask-image:none;mask-image:none}
 <a class="join glass wa-link" href="https://wa.me/212690977524" target="_blank" rel="noopener"><span class="wa"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span><b data-t="join"></b><span class="join-n" dir="ltr">0690977524</span></span></a></div>
 <div class="warn"><h2><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg><span data-t="discTitle"></span></h2><p data-t="disc"></p><p data-t="fx"></p></div>
 <p data-t="method"></p>
-<p class="muted"><span data-t="srcTitle"></span>
-<a href="https://www.dxn2u.com/product/products.php?cat_id=HDS" target="_blank" rel="noopener">dxn2u.com (HDS)</a>,
-<a href="https://www.dxn2u.com/product/products.php?cat_id=FFB" target="_blank" rel="noopener">dxn2u.com (FFB)</a>,
-<a href="https://www.dxn2u.com/product/products.php?cat_id=PCC" target="_blank" rel="noopener">dxn2u.com (PCC)</a>,
-<a href="https://eworld.dxn2u.com/products/" target="_blank" rel="noopener">eworld.dxn2u.com</a></p>
 <p class="muted" data-t="indep"></p>
 </div>
 </footer>
@@ -386,9 +380,9 @@ const U = {
   ctaTitle: T("Envie d’essayer DXN ?", "مستعد لتجربة DXN؟", "واجد تجرب DXN؟"),
   ctaText: T("Commandez vos produits ou rejoignez l’équipe : Khadija vous répond sur WhatsApp et vous accompagne pas à pas.", "اطلب منتجاتك أو انضم إلى الفريق: خديجة تجيبك على واتساب وترافقك خطوة بخطوة.", "طلب المنتوجات ديالك ولا دخل للفريق: خديجة كتجاوبك فالواتساب وكتبقى معاك خطوة بخطوة."),
   legendTitle: T("Chaque résultat porte un symbole qui indique le type d’étude. Touchez une source pour lire l’étude.", "كل نتيجة مرفقة برمز يبيّن نوع الدراسة. اضغط على المصدر لقراءة الدراسة.", "كل نتيجة معاها رمز كيبين نوع الدراسة. كليكي على المصدر باش تقرا الدراسة."),
-  indep: T("Guide d’information indépendant : ce n’est pas le site officiel de DXN. Noms et compositions repris du catalogue officiel (dxn2u.com) et de la boutique officielle eWorld Maroc, vérifiés le 10 décembre 2026. Photos des produits : © DXN, tirées de son catalogue et de ses boutiques officielles eWorld. DXN ne publie aucune photo de ses thés vendus au Maroc (thé noir, oolong, menthe, basilic) : la leur vient de la boutique en ligne DXN Maroc (dxn-morocco.com).",
-           "دليل معلوماتي مستقل، وليس الموقع الرسمي لشركة DXN. الأسماء والمكونات مأخوذة من الكتالوج الرسمي (dxn2u.com) ومن متجر eWorld الرسمي بالمغرب، وتم التحقق منها في 10 دجنبر 2026. صور المنتجات: © DXN، مأخوذة من كتالوجها ومن متاجر eWorld الرسمية. ولأن DXN لا تنشر أي صورة لأنواع الشاي التي تبيعها في المغرب (الشاي الأسود والأولونغ والنعناع والحبق)، فصورتها مأخوذة من المتجر الإلكتروني DXN Maroc ‏(dxn-morocco.com).",
-           "هادا دليل مستقل باش تعرف، ماشي الموقع الرسمي ديال DXN. السميات والمكونات خديناهم من الكتالوج الرسمي (dxn2u.com) ومن الحانوت الرسمي eWorld ديال المغرب، وتشيكاو نهار 10 دجنبر 2026. تصاور المنتوجات: © DXN، من الكتالوج ديالها ومن الحوانت الرسمية eWorld. وحيت DXN ما نشرات حتى تصويرة ديال أتاي اللي كتبيع فالمغرب (أتاي الكحل، الأولونغ، النعناع، الحبق)، التصويرة ديالو جات من الحانوت DXN Maroc ‏(dxn-morocco.com)."),
+  indep: T("Guide d’information indépendant : ce n’est pas le site officiel de DXN. Noms et compositions repris de son catalogue officiel et de la boutique officielle eWorld Maroc, vérifiés le 10 décembre 2026. Photos des produits : © DXN, tirées de son catalogue et de ses boutiques officielles eWorld. DXN ne publie aucune photo de ses thés vendus au Maroc (thé noir, oolong, menthe, basilic) : la leur vient de la boutique en ligne DXN Maroc.",
+           "دليل معلوماتي مستقل، وليس الموقع الرسمي لشركة DXN. الأسماء والمكونات مأخوذة من كتالوجها الرسمي ومن متجر eWorld الرسمي بالمغرب، وتم التحقق منها في 10 دجنبر 2026. صور المنتجات: © DXN، مأخوذة من كتالوجها ومن متاجر eWorld الرسمية. ولأن DXN لا تنشر أي صورة لأنواع الشاي التي تبيعها في المغرب (الشاي الأسود والأولونغ والنعناع والحبق)، فصورتها مأخوذة من المتجر الإلكتروني DXN Maroc.",
+           "هادا دليل مستقل باش تعرف، ماشي الموقع الرسمي ديال DXN. السميات والمكونات خديناهم من الكتالوج الرسمي ديالها ومن الحانوت الرسمي eWorld ديال المغرب، وتشيكاو نهار 10 دجنبر 2026. تصاور المنتوجات: © DXN، من الكتالوج ديالها ومن الحوانت الرسمية eWorld. وحيت DXN ما نشرات حتى تصويرة ديال أتاي اللي كتبيع فالمغرب (أتاي الكحل، الأولونغ، النعناع، الحبق)، التصويرة ديالو جات من الحانوت DXN Maroc."),
   skip: T("Aller aux produits", "الانتقال إلى المنتجات", "سير للمنتوجات"),
   // Inside each product: ask Khadija about it on WhatsApp ({n} = product name), share its link, fold it away.
   ask: T("Demander à Khadija", "اسأل خديجة عن هذا المنتج", "سوّل خديجة على هاد المنتوج"),
@@ -414,17 +408,15 @@ const U = {
   hSci: T("Ce que montrent les études", "ماذا تُظهر الدراسات", "شنو كيبينو الدراسات"),
   dxnNote: T("Ces études portent sur les ingrédients de ce produit.", "تتناول هذه الدراسات مكونات هذا المنتج.", "هاد الدراسات دارو على المكونات ديال هاد المنتوج."),
   hUse: T("Comment l’utiliser", "طريقة الاستعمال", "كيفاش تستعملو"),
-  avail1: T("Disponible au Maroc sur la boutique officielle eWorld. Fiches :", "متوفر في المغرب على متجر eWorld الرسمي. الصفحات:", "كاين فالمغرب فالحانوت الرسمي eWorld. الصفحات:"),
+  avail1: T("Disponible au Maroc. Réf. :", "متوفر في المغرب. المرجع:", "كاين فالمغرب. الكود:"),
   avail0: T("Demandez à Khadija s’il est disponible.", "اسأل خديجة عن توفره.", "سوّل خديجة واش كاين."),
-  srcCat: T("Catalogue DXN", "كتالوج DXN", "كتالوج DXN"),
   discTitle: T("Avertissement santé", "تنبيه صحي", "تنبيه على الصحة"),
   disc: T("Les compléments alimentaires ne sont pas des médicaments. Les produits présentés ici ne sont pas destinés à diagnostiquer, traiter, guérir ou prévenir une maladie. Ce site informe ; il ne remplace pas l’avis d’un médecin ou d’un pharmacien. N’arrêtez jamais un traitement médical pour le remplacer par un complément.",
           "المكملات الغذائية ليست أدوية. المنتجات المعروضة هنا غير مخصّصة لتشخيص أي مرض أو علاجه أو شفائه أو الوقاية منه. هذا الموقع للمعلومة فقط ولا يعوّض استشارة الطبيب أو الصيدلي. لا توقف أبدًا علاجًا طبيًا لتعويضه بمكمّل غذائي.",
           "المكملات الغذائية ماشي دوا. المنتوجات اللي هنا ماشي باش تعرف بيها شي مرض، ولا تداويه، ولا تبرا منو، ولا تحمي منو. هاد الموقع غير باش تعرف، وماكيعوضش الطبيب ولا الفرماسيان. عمرك ما تحبس الدوا ديال الطبيب باش تبدلو بشي مكمل."),
   // The only mention of side effects, at the very end of the page. The owner asked for this line alone, with no product precautions.
   fx: T("Des effets secondaires peuvent survenir.", "قد تحدث آثار جانبية.", "ممكن تكون شي آثار جانبية."),
-  method: T("Méthode : noms, formats et ingrédients viennent du catalogue officiel dxn2u.com et de la boutique officielle eWorld Maroc (10 décembre 2026). Chaque résultat d’étude renvoie à sa source publiée. Les compositions peuvent évoluer : l’étiquette du produit fait foi.", "المنهجية: الأسماء والأحجام والمكونات مأخوذة من الكتالوج الرسمي dxn2u.com ومن متجر eWorld الرسمي بالمغرب (10 دجنبر 2026). كل نتيجة دراسة مرفقة بمصدرها المنشور. قد تتغير التركيبات، والمرجع هو ملصق المنتج.", "كيفاش خدمنا: السميات والأحجام والمكونات من الكتالوج الرسمي dxn2u.com ومن الحانوت الرسمي eWorld ديال المغرب (10 دجنبر 2026). كل نتيجة ديال دراسة معاها المصدر ديالها. المكونات تقدر تتبدل، والكلمة الأخيرة للي مكتوب على العلبة."),
-  srcTitle: T("Sources officielles des produits :", "المصادر الرسمية للمنتجات:", "المصادر الرسمية ديال المنتوجات:")
+  method: T("Méthode : noms, formats et ingrédients viennent du catalogue officiel de DXN et de la boutique officielle eWorld Maroc (10 décembre 2026). Chaque résultat d’étude renvoie à sa source publiée. Les compositions peuvent évoluer : l’étiquette du produit fait foi.", "المنهجية: الأسماء والأحجام والمكونات مأخوذة من كتالوج DXN الرسمي ومن متجر eWorld الرسمي بالمغرب (10 دجنبر 2026). كل نتيجة دراسة مرفقة بمصدرها المنشور. قد تتغير التركيبات، والمرجع هو ملصق المنتج.", "كيفاش خدمنا: السميات والأحجام والمكونات من الكتالوج الرسمي ديال DXN ومن الحانوت الرسمي eWorld ديال المغرب (10 دجنبر 2026). كل نتيجة ديال دراسة معاها المصدر ديالها. المكونات تقدر تتبدل، والكلمة الأخيرة للي مكتوب على العلبة.")
 };
 
 // Sources. Number = PubMed ID; "http…" = web page; any other text = a PubMed search, so readers can rerun it.
@@ -1712,14 +1704,13 @@ function research(p) {
 // The owner wants a persuasive page: no precautions and no per-card disclaimer, only the footer's disclaimer and side-effects line.
 // Built only when the card is first opened: closed cards are most of the page.
 function body(p) {
-  const codes = p.k.split(" ").filter(Boolean).map(k => link("https://eworld.dxn2u.com/products/detail/?prdcd=" + k, k)).join(" ");
   const sci = research(p);
   return `<p>${tx(p.o)}</p>
 <h3>${tx(U.hBen)}</h3><ul class="ben">${benefits(p).map(b => `<li>${ico("check")}<span>${tx(b)}</span></li>`).join("")}</ul>${sci ? `<p class="mw">${tx(U.benNote)}</p>` : ""}
 <h3>${tx(U.hIng)}</h3><p>${tx(p.i)}</p>
 ${sci ? `<h3>${tx(U.hSci)}</h3>${sci}` : ""}
 <h3>${tx(U.hUse)}</h3><p>${tx(p.u)}</p>
-<p class="src">${p.ma === 0 ? tx(U.avail0) : tx(U.avail1) + " " + codes} ${link("https://www.dxn2u.com/product/products.php?cat_id=" + C[p.c][1], tx(U.srcCat))}</p>
+<p class="src">${p.ma === 0 ? tx(U.avail0) : tx(U.avail1) + " " + p.k}</p>
 <div class="acts"><a class="ask" href="${WA + encodeURIComponent(tx(U.askMsg).replace("{n}", p.n))}" target="_blank" rel="noopener">${waIco}${tx(U.ask)}</a>
 <button type="button" class="act" data-do="share">${ico("share")}<span aria-live="polite">${tx(U.share)}</span></button>
 <button type="button" class="act shut" data-do="close">${ico("up")}<span>${tx(U.close)}</span></button></div>`;
@@ -1921,6 +1912,8 @@ go();
   const t = document.createElement("div");
   t.innerHTML = body(P[0]);
   console.assert(decodeURIComponent(t.querySelector(".ask").href).includes(P[0].n), "ask link names the product");
+  // The owner wants no links to DXN's own sites (11 Dec 2026).
+  console.assert([...document.links, ...t.querySelectorAll("a")].every(a => !/dxn/i.test(a.hostname)), "no links to DXN sites");
   console.assert(codes.size === 101, "eWorld Morocco listed 101 items on 10 Dec 2026; codes here: " + codes.size);
   console.info("Self-check done:", P.length, "products,", Object.keys(M).length, "ingredients,", Object.keys(R).length, "sources.");
 })();
