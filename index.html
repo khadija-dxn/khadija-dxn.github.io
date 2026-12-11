@@ -114,8 +114,7 @@ html[dir=rtl] #cats{-webkit-mask-image:linear-gradient(to left,transparent,#000 
 .lv-B::before{width:.54em;height:.54em}
 .lv-C::before{width:.7em;height:.62em;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .lv-N::before{border-radius:50%;background:none;box-shadow:inset 0 0 0 .1em currentColor}
-.lv-S::before{width:.5em;height:.5em;transform:rotate(45deg)}
-.lv-A{color:var(--mint)}.lv-B{color:var(--maj)}.lv-C{color:var(--saf)}.lv-N{color:var(--muted)}.lv-S{color:var(--har)}
+.lv-A{color:var(--mint)}.lv-B{color:var(--maj)}.lv-C{color:var(--saf)}.lv-N{color:var(--muted)}
 
 /* Categories: --bg tints the photo plate and the heading badge, --acc marks the category. */
 .c-gano{--bg:#F8E8E2;--acc:#9E2F22}
@@ -175,7 +174,6 @@ html[dir=rtl] .pn{text-align:right}
 .ev li{display:flex;gap:.45rem;font-size:.95rem}
 .refs a{display:inline-block;font-size:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:.45rem;padding:0 .4em;margin:.15rem 0 0;margin-inline-end:.35rem;overflow-wrap:anywhere;text-decoration:none}
 .refs a:hover{border-color:var(--maj);background:var(--maj-tint)}
-.sg{font-weight:650;font-size:.92rem;margin:.7rem 0 0}
 .src{font-size:.86rem;color:var(--muted);margin:1rem 0 .4rem}
 .src a{margin-inline-end:.5rem}
 .dsc{font-size:.86rem;background:#FDF3F2;border:1px solid #F0CBC7;border-radius:.8rem;padding:.55rem .8rem;margin:.6rem 0 0}
@@ -368,13 +366,12 @@ html[dir] #cats{-webkit-mask-image:none;mask-image:none}
 "use strict";
 const T = (fr, ar, dj) => ({ fr, ar, dj });
 
-// Evidence levels: meaning. Each level is drawn as its own CSS shape (.lv-A … .lv-S), so the code never relies on colour alone.
+// Evidence levels: meaning. Each level is drawn as its own CSS shape (.lv-A … .lv-N), so the code never relies on colour alone.
 const LV = {
   A: T("Synthèse de plusieurs études chez l’humain (méta-analyse, revue)", "خلاصة عدة دراسات على البشر (تحليل تلوي أو مراجعة)", "خلاصة ديال بزاف ديال الدراسات على الناس"),
   B: T("Essai(s) chez l’humain, souvent petits", "تجارب على البشر، غالبًا صغيرة", "تجارب على الناس، غالبًا صغار"),
   C: T("Laboratoire ou animaux seulement", "في المختبر أو على الحيوانات فقط", "غير فالمختبر ولا على الحيوانات"),
   N: T("Pas de preuve solide chez l’humain", "لا يوجد دليل قوي على البشر", "ماكاينش دليل قوي على الناس"),
-  S: T("Sécurité, précaution, interaction", "السلامة والاحتياطات والتداخلات الدوائية", "رد البال: السلامة والتداخل مع الدوا")
 };
 
 // Categories: name, official DXN catalogue page. Icons are the SVG symbols #i-<key>; colours are the .c-<key> classes.
@@ -442,13 +439,6 @@ const U = {
              "ما لقينا حتى تجربة سريرية منشورة على هاد المنتوج ديال DXN بالضبط (PubMed، دجنبر 2026). الدراسات اللي لتحت على المكونات، وغالبًا بكميات وأشكال مختلفة، يعني ماكتبتش بلي هاد المنتوج كيدير نفس الشي."),
   noMod: T("Aucune étude ne s’applique à ce produit.", "لا توجد دراسات تنطبق على هذا المنتج.", "ماكايناش دراسات كتخص هاد المنتوج."),
   hUse: T("Utilisation", "طريقة الاستعمال", "كيفاش تستعملو"),
-  hSafe: T("Précautions", "احتياطات", "رد البال"),
-  safeGen: T("Enceinte, allaitement, enfant, maladie chronique, traitement en cours ou opération prévue : demandez d’abord l’avis d’un médecin ou d’un pharmacien.",
-             "في حالة الحمل أو الرضاعة، أو للأطفال، أو مع مرض مزمن أو دواء أو عملية جراحية مرتقبة: استشر الطبيب أو الصيدلي أولًا.",
-             "إلا كنتي حاملة ولا كتراضعي، ولا للدراري الصغار، ولا عندك مرض مزمن، ولا كتاخد شي دوا، ولا عندك عملية: سول الطبيب ولا الفرماسيان قبل."),
-  safeTop: T("Usage externe. Testez d’abord sur une petite zone de peau ; arrêtez en cas de rougeur, de démangeaison ou de brûlure.",
-             "للاستعمال الخارجي. جرّبه أولًا على مساحة صغيرة من الجلد، وتوقف عند ظهور احمرار أو حكة أو حرقة.",
-             "للاستعمال من برا. جربو قبل على بلاصة صغيرة فالجلد، وحبس إلا بان ليك حمورية ولا حكة ولا حريق."),
   avail1: T("Vendu sur la boutique officielle eWorld Maroc (vérifié le 10/12/2026). Fiches :",
             "متوفر في متجر eWorld الرسمي بالمغرب (تم التحقق في 10/12/2026). الصفحات:",
             "كاين فالحانوت الرسمي eWorld ديال المغرب (تشيكينا نهار 10/12/2026). الصفحات:"),
@@ -463,10 +453,8 @@ const U = {
   disc: T("Les compléments alimentaires ne sont pas des médicaments. Les produits présentés ici ne sont pas destinés à diagnostiquer, traiter, guérir ou prévenir une maladie. Ce site informe ; il ne remplace pas l’avis d’un médecin ou d’un pharmacien. N’arrêtez jamais un traitement médical pour le remplacer par un complément.",
           "المكملات الغذائية ليست أدوية. المنتجات المعروضة هنا غير مخصّصة لتشخيص أي مرض أو علاجه أو شفائه أو الوقاية منه. هذا الموقع للمعلومة فقط ولا يعوّض استشارة الطبيب أو الصيدلي. لا توقف أبدًا علاجًا طبيًا لتعويضه بمكمّل غذائي.",
           "المكملات الغذائية ماشي دوا. المنتوجات اللي هنا ماشي باش تعرف بيها شي مرض، ولا تداويه، ولا تبرا منو، ولا تحمي منو. هاد الموقع غير باش تعرف، وماكيعوضش الطبيب ولا الفرماسيان. عمرك ما تحبس الدوا ديال الطبيب باش تبدلو بشي مكمل."),
-  // Side effects in general, under the warning at the very end of the page. Each product's own precautions close its card.
-  fx: T("Au début, certaines personnes ont de légers troubles digestifs (ballonnements, gaz), surtout avec les produits riches en fibres ; ils passent souvent en quelques jours. Arrêtez et consultez un médecin en cas d’éruption ou de gonflement, de jaunissement de la peau ou des yeux, d’urines foncées ou de saignements inhabituels.",
-        "في البداية، قد يشعر بعض الناس باضطرابات هضمية خفيفة (انتفاخ أو غازات)، خاصة مع المنتجات الغنية بالألياف، وغالبًا ما تزول خلال أيام. توقف واستشر الطبيب عند ظهور طفح جلدي أو تورّم، أو اصفرار الجلد أو العينين، أو بول داكن، أو نزيف غير معتاد.",
-        "فالبداية، شي ناس كيحسو بشوية ديال النفخة ولا الريح فالكرش، خصوصًا مع المنتوجات اللي فيها الألياف، وغالبًا كيدوزو فشي أيام. حبس وسير عند الطبيب إلا طلعو ليك حبوب فالجلد ولا شي نفخة، ولا صفار فالجلد ولا فالعينين، ولا البول غامق، ولا شي دم ماشي عادي."),
+  // The only mention of side effects, at the very end of the page. The owner asked for this line alone, with no product precautions.
+  fx: T("Des effets secondaires peuvent survenir.", "قد تحدث آثار جانبية.", "ممكن تكون شي آثار جانبية."),
   method: T("Méthode : les noms, formats et ingrédients viennent du catalogue officiel dxn2u.com et de la boutique officielle eWorld (Maroc), consultés le 10 décembre 2026. Chaque affirmation santé renvoie à une source vérifiée (PubMed/NCBI, NIH, OMS, EFSA, MSKCC). Les compositions peuvent changer : l’étiquette du produit fait foi.",
             "المنهجية: الأسماء والأحجام والمكونات مأخوذة من الكتالوج الرسمي dxn2u.com ومن متجر eWorld الرسمي (المغرب) بتاريخ 10 دجنبر 2026. كل معلومة صحية مرفقة بمصدر تم التحقق منه (PubMed/NCBI، المعاهد الوطنية للصحة الأمريكية، منظمة الصحة العالمية، EFSA، MSKCC). قد تتغير التركيبات، والمرجع النهائي هو ملصق المنتج.",
             "كيفاش خدمنا: السميات والأحجام والمكونات جبناهم من الكتالوج الرسمي dxn2u.com ومن الحانوت الرسمي eWorld ديال المغرب، نهار 10 دجنبر 2026. كل معلومة على الصحة معاها مصدر متشيكي (PubMed/NCBI، NIH، منظمة الصحة العالمية، EFSA، MSKCC). المكونات تقدر تتبدل، والكلمة الأخيرة للي مكتوب على العلبة."),
@@ -483,10 +471,6 @@ const R = {
   calella22: ["Calella et al. 2022, Front Nutr", 36590230],
   cingi08: ["Cingi et al. 2008, Eur Arch Otorhinolaryngol", 18343939],
   selmi11: ["Selmi et al. 2011, Cell Mol Immunol", 21278762],
-  watanabe99: ["Watanabe et al. 1999, J Agric Food Chem", 10552882],
-  gilroy00: ["Gilroy et al. 2000, Environ Health Perspect", 10811570],
-  livertoxSpir: ["LiverTox (NIH): Spirulina", "https://www.ncbi.nlm.nih.gov/books/NBK548312/"],
-  medlineBGA: ["MedlinePlus (NIH): Blue-green algae", "https://medlineplus.gov/druginfo/natural/923.html"],
   jin16: ["Jin et al. 2016, Cochrane Database Syst Rev", 27045603],
   klupp15: ["Klupp et al. 2015, Cochrane Database Syst Rev", 25686270],
   narayanan23: ["Narayanan et al. 2023, Curr Oncol Rep", 36995535],
@@ -496,9 +480,6 @@ const R = {
   wachtel04: ["Wachtel-Galor et al. 2004, Br J Nutr", 14756912],
   gao03: ["Gao et al. 2003, Immunol Invest", 12916709],
   benzie11: ["Wachtel-Galor et al. 2011, Herbal Medicine, ch. 9 (NCBI Bookshelf)", "https://www.ncbi.nlm.nih.gov/books/NBK92757/"],
-  wanmuang07: ["Wanmuang et al. 2007, J Med Assoc Thai", 17621752],
-  livertoxGano: ["LiverTox (NIH): Lingzhi (Reishi)", "https://www.ncbi.nlm.nih.gov/books/NBK609014/"],
-  mskReishi: ["MSKCC: Reishi mushroom", "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/reishi-mushroom"],
   ahmad21: ["Ahmad et al. 2021, Phytother Res", 34411377],
   zhang14: ["Zhang et al. 2014, Cochrane Database Syst Rev", 25519252],
   chen10: ["Chen et al. 2010, J Altern Complement Med", 20804368],
@@ -506,7 +487,6 @@ const R = {
   hirsch17: ["Hirsch et al. 2017, J Diet Suppl", 27408987],
   kang15: ["Kang et al. 2015, J Med Food", 26284906],
   jedrejko21: ["Jędrejko et al. 2021, Foods", 34828915],
-  mskCordy: ["MSKCC: Cordyceps", "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/cordyceps"],
   mori09: ["Mori et al. 2009, Phytother Res", 18844328],
   saitsu19: ["Saitsu et al. 2019, Biomed Res", 31413233],
   li20: ["Li et al. 2020, Front Aging Neurosci", 32581767],
@@ -519,24 +499,15 @@ const R = {
   sahebkar16b: ["Sahebkar et al. 2016, J Hypertens", 27512971],
   kavyani23: ["Kavyani et al. 2023, Phytother Res", 37341696],
   daryabeygi17: ["Daryabeygi-Khotbehsara et al. 2017, Complement Ther Med", 29154069],
-  hannan21: ["Hannan et al. 2021, Nutrients", 34073784],
   leisegang22: ["Leisegang et al. 2022, Medicina (Kaunas)", 36013514],
   cherdshewasart03: ["Cherdshewasart & Nimsakul 2003, Asian J Androl", 12937809],
   jovanovski18: ["Jovanovski et al. 2018, Am J Clin Nutr", 30239559],
   vanderschoot22: ["van der Schoot et al. 2022, Am J Clin Nutr", 35816465],
-  cfrPsyllium: ["US FDA, 21 CFR 201.319 (psyllium warning)", "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-201/subpart-G/section-201.319"],
-  nccihGinkgo: ["NCCIH (NIH): Ginkgo", "https://www.nccih.nih.gov/health/ginkgo"],
   poole17: ["Poole et al. 2017, BMJ", 29167102],
-  efsa15: ["EFSA 2015, Scientific opinion on the safety of caffeine", "https://doi.org/10.2903/j.efsa.2015.4102"],
-  whoSugar: ["WHO 2015, Guideline: sugars intake for adults and children", "https://www.who.int/publications/i/item/9789241549028"],
-  whoSalt: ["WHO, Salt reduction (fact sheet)", "https://www.who.int/news-room/fact-sheets/detail/salt-reduction"],
   yi19: ["Yi et al. 2019, Mol Nutr Food Res", 31216091],
   keller21: ["Keller & Wallace 2021, Ann Med", 34396859],
-  hurrell99: ["Hurrell et al. 1999, Br J Nutr", 10999016],
-  loomis16: ["Loomis et al. 2016, Lancet Oncol", 27318851],
   geng10: ["Geng et al. 2010, Cochrane Database Syst Rev", 21154383],
   zhu22: ["Zhu et al. 2022, Medicine (Baltimore)", 35776997],
-  nccihGinseng: ["NCCIH (NIH): Asian ginseng", "https://www.nccih.nih.gov/health/asian-ginseng"],
   ried17: ["Ried et al. 2017, Cochrane Database Syst Rev", 28439881],
   hooper12: ["Hooper et al. 2012, Am J Clin Nutr", 22301923],
   marco17: ["Marco et al. 2017, Curr Opin Biotechnol", 27998788],
@@ -544,28 +515,19 @@ const R = {
   eng25: ["Eng et al. 2025, BMC Complement Med Ther", 40450240],
   paneerselvam26: ["Paneerselvam et al. 2026, BMC Pulm Med", 41877083],
   shishehbor17: ["Shishehbor et al. 2017, Diabetes Res Clin Pract", 28292654],
-  penninkilampi17: ["Penninkilampi et al. 2017, J Hum Hypertens", 28660884],
-  nccihLicorice: ["NCCIH (NIH): Licorice root", "https://www.nccih.nih.gov/health/licorice-root"],
-  abraham10: ["Abraham et al. 2010, Mol Nutr Food Res", 20024932],
   neelakantan20: ["Neelakantan et al. 2020, Circulation", 31928080],
   west18: ["West et al. 2018, Foods", 29641454],
-  yu11: ["Yu et al. 2011, J Pediatr Gastroenterol Nutr", 21119544],
-  mueller00: ["Mueller et al. 2000, Am J Kidney Dis", 10676732],
-  nccihNoni: ["NCCIH (NIH): Noni", "https://www.nccih.nih.gov/health/noni"],
   serban15: ["Serban et al. 2015, J Hypertens", 25875025],
   aziz13: ["Aziz et al. 2013, J Ethnopharmacol", 24120746],
   shahid22: ["Shahid et al. 2022, Toxics", 36355947],
   onakpoya11: ["Onakpoya et al. 2011, J Obes", 21197150],
   suksomboon16: ["Suksomboon et al. 2016, J Clin Pharm Ther", 27009750],
-  nccihAloe: ["NCCIH (NIH): Aloe vera", "https://www.nccih.nih.gov/health/aloe-vera"],
   dalbelo06: ["Dal’Belo et al. 2006, Skin Res Technol", 17026654],
   walsh19: ["Walsh et al. 2019, Cochrane Database Syst Rev", 30829399],
   riley15: ["Riley et al. 2015, Cochrane Database Syst Rev", 25809586],
   srchGanoTooth: ["PubMed search: Ganoderma toothpaste", "Ganoderma AND (toothpaste OR dentifrice)"],
   srchGanoSkin: ["PubMed search: Ganoderma skin/hair clinical trials", "Ganoderma AND (topical OR cream OR shampoo OR soap OR cosmetic*) AND (clinical trial[pt] OR randomized controlled trial[pt])"],
   enshaieh07: ["Enshaieh et al. 2007, Indian J Dermatol Venereol Leprol", 17314442],
-  larson12: ["Larson & Jacob 2012, Dermatitis", 22653070],
-  nccihTeaTree: ["NCCIH (NIH): Tea tree oil", "https://www.nccih.nih.gov/health/tea-tree-oil"],
   boucetta15: ["Boucetta et al. 2015, Clin Interv Aging", 25673976],
   hughes13: ["Hughes et al. 2013, Ann Intern Med", 23732711],
   green11: ["Green et al. 2011, J Clin Oncol", 21135266]
@@ -600,18 +562,6 @@ spirulina: {
     ["B", T("Personnes âgées : dans une petite étude pilote, la spiruline a pu améliorer l’anémie et certains marqueurs immunitaires ; de grands essais randomisés restent nécessaires.",
             "كبار السن: في دراسة تجريبية صغيرة، يبدو أن السبيرولينا حسّنت فقر الدم وبعض مؤشرات المناعة، وما زالت هناك حاجة إلى تجارب عشوائية كبيرة.",
             "الكبار فالسن: فدراسة صغيرة، باين بلي السبيرولينا حسّنات فقر الدم وشي مؤشرات ديال المناعة، ولكن باقي خاص تجارب كبار."), "selmi11"],
-    ["S", T("Vitamine B12 : la spiruline n’est pas une source fiable. En laboratoire, environ 83 % de sa « B12 » est une forme inactive chez l’humain. Les personnes végétaliennes doivent trouver une autre source.",
-            "فيتامين B12: السبيرولينا ليست مصدرًا موثوقًا له. في المختبر، تبيّن أن نحو 83% من «B12» الموجود فيها شكل غير نشط لدى الإنسان. على النباتيين الاعتماد على مصدر آخر.",
-            "فيتامين B12: السبيرولينا ماشي مصدر مضمون. فالمختبر، تقريبًا 83% من «B12» اللي فيها ماكتخدمش فجسم بنادم. اللي ماكياكلش المنتوجات ديال الحيوان خاصو يلقى مصدر آخر."), "watanabe99"],
-    ["S", T("Contamination : des algues bleu-vert mal contrôlées peuvent contenir des microcystines (toxiques pour le foie), des métaux lourds ou des bactéries. Aux États-Unis, des microcystines ont été trouvées dans 85 échantillons sur 87 de compléments d’algues, beaucoup à base d’une autre algue (<i>Aphanizomenon flos-aquae</i>). Choisissez un produit analysé.",
-            "التلوث: قد تحتوي الطحالب الزرقاء المخضرة غير المراقَبة على الميكروسيستين (مادة سامة للكبد) أو معادن ثقيلة أو بكتيريا. في الولايات المتحدة، وُجد الميكروسيستين في 85 عينة من أصل 87 من مكملات الطحالب، وكثير منها من طحلب آخر (<i>Aphanizomenon flos-aquae</i>). اختر منتجًا خضع للتحاليل.",
-            "التلوث: الطحالب الزرقين اللي ماتراقبوش مزيان يقدرو يكون فيهم الميكروسيستين (سم على الكبدة)، ولا معادن تقال، ولا بكتيريا. فأمريكا، لقاو الميكروسيستين ف85 عينة من 87 ديال مكملات الطحالب، وبزاف منهم من طحلب آخر (<i>Aphanizomenon flos-aquae</i>). ختار منتوج دايز من التحاليل."), "gilroy00 medlineBGA"],
-    ["S", T("Maladie auto-immune (lupus, sclérose en plaques, polyarthrite rhumatoïde…), grossesse, allaitement et enfants : les algues bleu-vert peuvent stimuler le système immunitaire et les données de sécurité manquent. Demandez d’abord l’avis d’un médecin.",
-            "أمراض المناعة الذاتية (الذئبة الحمراء، التصلب المتعدد، الروماتويد…)، والحمل والرضاعة والأطفال: قد تنشّط الطحالب الزرقاء المخضرة جهاز المناعة، وبيانات السلامة غير كافية. استشر الطبيب أولًا.",
-            "أمراض المناعة الذاتية (الذئبة، التصلب المتعدد، الروماتيزم…)، والحمل والرضاعة والدراري الصغار: هاد الطحالب يقدرو يحركو المناعة كتر من اللازم، والمعلومات على السلامة ناقصة. سول الطبيب قبل."), "medlineBGA"],
-    ["S", T("Foie : selon la base LiverTox des NIH, les atteintes du foie liées à la spiruline sont très rares, si elles existent.",
-            "الكبد: حسب قاعدة بيانات LiverTox التابعة للمعاهد الوطنية للصحة الأمريكية، فإن إصابات الكبد المرتبطة بالسبيرولينا نادرة جدًا إن وُجدت أصلًا.",
-            "الكبدة: حسب LiverTox ديال المعاهد الأمريكية ديال الصحة، المشاكل ديال الكبدة بسبب السبيرولينا نادرة بزاف، إلا كانو أصلًا."), "livertoxSpir"]
   ]
 },
 
@@ -648,15 +598,6 @@ ganoderma: {
     ["C", T("Au laboratoire et chez l’animal : effets antioxydants, immunomodulateurs et anti-tumoraux, non confirmés chez l’humain.",
             "في المختبر وعلى الحيوانات: تأثيرات مضادة للأكسدة ومعدِّلة للمناعة ومضادة للأورام، لم تتأكد لدى الإنسان.",
             "فالمختبر وعلى الحيوانات: تأثيرات ضد الأكسدة، وعلى المناعة، وضد الأورام، ولكن ماتأكداتش عند بنادم."), "benzie11"],
-    ["S", T("Foie : des atteintes du foie rares ont été décrites. En Thaïlande, deux patients ont eu une hépatite grave, dont au moins un cas mortel, après être passés à la poudre de reishi. Arrêtez et consultez en cas de jaunisse, d’urines foncées ou de fatigue inhabituelle.",
-            "الكبد: وُصفت حالات نادرة من إصابة الكبد. في تايلاند، أصيب مريضان بالتهاب كبد حاد، كان أحدهما على الأقل قاتلًا، بعد انتقالهما إلى مسحوق الريشي. توقف عن تناوله واستشر الطبيب عند ظهور اصفرار أو بول داكن أو تعب غير معتاد.",
-            "الكبدة: كاينين حالات نادرة ديال المشاكل فالكبدة. فتايلاند، جوج مرضى جاهم التهاب خطير فالكبدة، وواحد منهم على الأقل مات، من بعد ما ولاو كياخدو الريشي غبرة. حبس وسير عند الطبيب إلا بان ليك الصفاير، ولا البول غامق، ولا عيا ماشي عادي."), "wanmuang07 livertoxGano"],
-    ["S", T("Interactions : risque de saignement avec les anticoagulants et les antiagrégants plaquettaires ; interactions possibles avec les immunosuppresseurs, la chimiothérapie et d’autres médicaments. Effets indésirables signalés : nausées, insomnie.",
-            "التداخلات الدوائية: خطر النزيف مع مضادات التخثر ومضادات الصفائح، وتداخلات محتملة مع مثبطات المناعة والعلاج الكيميائي وأدوية أخرى. من الأعراض الجانبية المبلَّغ عنها: الغثيان والأرق.",
-            "التداخل مع الدوا: خطر النزيف مع الدوا اللي كيميّع الدم، ويمكن يتداخل مع دوا المناعة والعلاج الكيميائي ودوايات أخرى. من الأعراض اللي تسجلات: الغمة والقلة ديال النعاس."), "mskReishi"],
-    ["S", T("Les études de sécurité à long terme, pendant la grossesse et sur les interactions avec les aliments et les médicaments manquent.",
-            "تنقص دراسات السلامة على المدى الطويل وأثناء الحمل، وكذلك دراسات تداخله مع الأغذية والأدوية.",
-            "ناقصين الدراسات على السلامة ديالو مع الوقت الطويل، وفالحمل، وكيفاش كيتداخل مع الماكلة والدوا."), "ahmad21"]
   ]
 },
 
@@ -684,9 +625,6 @@ cordyceps: {
     ["C", T("Au laboratoire : effets antioxydants, anti-inflammatoires et immunitaires attribués à la cordycépine et aux polysaccharides ; à confirmer chez l’humain.",
             "في المختبر: تأثيرات مضادة للأكسدة والالتهاب ومعدِّلة للمناعة تُنسب إلى الكورديسيبين والسكريات المتعددة، وتحتاج إلى تأكيد لدى الإنسان.",
             "فالمختبر: تأثيرات ضد الأكسدة والالتهاب وعلى المناعة، كينسبوها للكورديسيبين والسكريات، وخاصها تتأكد عند بنادم."), "jedrejko21"],
-    ["S", T("Interactions : au laboratoire, le cordyceps renforce l’effet des médicaments du diabète et freine l’agrégation des plaquettes ; un saignement après des soins dentaires a été rapporté. Prudence avec les antidiabétiques, les anticoagulants et avant une opération.",
-            "التداخلات: في المختبر، يقوّي الكورديسيبس مفعول أدوية السكري ويثبط تجمّع الصفائح الدموية، وسُجّلت حالة نزيف بعد علاج للأسنان. الحذر مع أدوية السكري ومضادات التخثر وقبل أي عملية جراحية.",
-            "التداخل مع الدوا: فالمختبر، الكورديسيبس كيقوي الدوا ديال السكر وكينقص التجمع ديال الصفائح ديال الدم، وتسجلات حالة ديال النزيف من بعد علاج ديال السنان. رد البال مع دوا السكر، والدوا اللي كيميّع الدم، وقبل شي عملية."), "mskCordy"]
   ]
 },
 
@@ -714,9 +652,6 @@ hericium: {
     ["C", T("Au laboratoire et chez l’animal : effets sur les cellules nerveuses, l’immunité et l’inflammation (revue).",
             "في المختبر وعلى الحيوانات: تأثيرات على الخلايا العصبية والمناعة والالتهاب (مراجعة).",
             "فالمختبر وعلى الحيوانات: تأثيرات على الأعصاب والمناعة والالتهاب (مراجعة)."), "friedman15"],
-    ["S", T("Les essais chez l’humain sont petits et courts : la sécurité à long terme n’est pas établie. Évitez-le en cas d’allergie aux champignons.",
-            "التجارب على البشر صغيرة وقصيرة، والسلامة على المدى الطويل غير مثبتة. تجنّبه إذا كانت لديك حساسية من الفطريات.",
-            "التجارب على الناس صغار وقصار، والسلامة مع الوقت الطويل ماتبتاتش. بعد منو إلا عندك الحساسية من الفطر."), "mori09 docherty23"]
   ]
 },
 
@@ -750,9 +685,6 @@ nigella: {
     ["A", T("Diabète de type 2 : une méta-analyse portant sur peu d’études trouve une amélioration de la glycémie et des lipides.",
             "السكري من النوع 2: وجد تحليل تلوي، شمل عددًا قليلًا من الدراسات، تحسّنًا في سكر الدم والدهون.",
             "مرض السكر (النوع 2): تحليل ديال شوية ديال الدراسات لقى تحسن فالسكر والدهون فالدم."), "daryabeygi17"],
-    ["S", T("Comme elle peut faire baisser la glycémie et la tension, prudence si vous prenez des médicaments pour le diabète ou la tension ; une revue décrit aussi des interactions possibles avec d’autres médicaments.",
-            "بما أنها قد تخفض سكر الدم والضغط، يجب الحذر عند تناول أدوية السكري أو الضغط، كما تصف مراجعة علمية تداخلات محتملة مع أدوية أخرى.",
-            "حيت يقدر ينقص السكر والضغط، رد البال إلا كتاخد دوا السكر ولا الضغط؛ ومراجعة علمية كتهضر حتى على تداخل ممكن مع دوايات أخرى."), "daryabeygi17 sahebkar16b hannan21"]
   ]
 },
 
@@ -792,18 +724,12 @@ psyllium: {
     ["A", T("Constipation : une méta-analyse montre que les fibres l’améliorent ; le psyllium semble le plus efficace, à plus de 10 g par jour pendant au moins 4 semaines.",
             "الإمساك: يُظهر تحليل تلوي أن الألياف تحسّنه، ويبدو السيليوم الأكثر فعالية بأكثر من 10 غرامات يوميًا لمدة 4 أسابيع على الأقل.",
             "القبط: تحليل ديال دراسات بيّن بلي الألياف كيعاونو، والسيليوم باين هو اللي كيخدم كتر، بكتر من 10 غرام فالنهار لمدة 4 سيمانات على الأقل."), "vanderschoot22"],
-    ["S", T("Risque d’étouffement : prenez toujours le psyllium avec un grand verre d’eau. Sans assez de liquide, il peut gonfler et bloquer la gorge. À éviter en cas de difficulté à avaler.",
-            "خطر الاختناق: تناول السيليوم دائمًا مع كأس كبير من الماء، فبدون سوائل كافية قد ينتفخ ويسدّ الحلق. تجنّبه إذا كنت تجد صعوبة في البلع.",
-            "خطر الخنقة: ديما شرب السيليوم مع كاس كبير ديال الما؛ إلا ماكانش الما كافي يقدر ينفخ ويسد الحلق. ماتاخدوش إلا كتلقى صعوبة فالبلعان."), "cfrPsyllium"]
   ]
 },
 
 ginkgo: {
   n: T("Feuille de ginkgo", "أوراق الجنكة", "ورق الجنكو"),
   e: [
-    ["S", T("Le ginkgo peut augmenter le risque de saignement chez les personnes qui prennent des anticoagulants comme la warfarine.",
-            "قد يزيد الجنكة خطر النزيف لدى من يتناولون مضادات التخثر مثل الوارفارين.",
-            "الجنكو يقدر يزيد خطر النزيف عند اللي كياخدو الدوا اللي كيميّع الدم بحال الوارفارين."), "nccihGinkgo"]
   ]
 },
 
@@ -816,18 +742,12 @@ coffee: {
     ["A", T("Une grande synthèse de méta-analyses, surtout observationnelles, associe 3 à 4 tasses par jour à un risque plus faible de plusieurs maladies. Ce sont des associations, pas des preuves de cause. Les auteurs mettent à part la grossesse et les femmes à risque de fracture.",
             "تربط مراجعة شاملة لتحليلات تلوية، معظمها رصدية، بين 3 إلى 4 فناجين يوميًا وانخفاض خطر عدة أمراض. هذه ارتباطات وليست إثباتًا للسببية، ويستثني الباحثون الحمل والنساء المعرضات للكسور.",
             "مراجعة كبيرة ديال بزاف ديال الدراسات (أغلبها ملاحظة) كتربط بين 3 ولا 4 كيسان فالنهار وقلة الخطر ديال شي أمراض. هادشي ربط، ماشي دليل بلي القهوة هي السبب. والباحثين كيستثنيو الحمل والعيالات اللي عندهم خطر ديال الكسور."), "poole17"],
-    ["S", T("Caféine : selon l’EFSA, jusqu’à 400 mg par jour (toutes sources confondues) ne pose pas de problème de sécurité pour un adulte en bonne santé ; pendant la grossesse et l’allaitement, jusqu’à 200 mg par jour.",
-            "الكافيين: حسب الهيئة الأوروبية لسلامة الأغذية (EFSA)، لا يطرح تناول ما يصل إلى 400 ملغ يوميًا (من جميع المصادر) مشكلة سلامة لدى البالغ السليم، و200 ملغ يوميًا كحد خلال الحمل والرضاعة.",
-            "الكافيين: حسب الهيئة الأوروبية (EFSA)، حتى 400 ملغ فالنهار (من كلشي: قهوة، أتاي، مشروبات) ماكيديرش مشكل للكبير الصحيح؛ وفالحمل والرضاعة، ماتفوتش 200 ملغ فالنهار."), "efsa15"]
   ]
 },
 
 sugar: {
   n: T("Sucre", "السكر", "السكر"),
   e: [
-    ["S", T("L’OMS recommande de limiter les sucres libres (sucres ajoutés, mais aussi ceux des jus et concentrés de fruits) à moins de 10 % de l’énergie de la journée, idéalement moins de 5 %. Lisez l’étiquette, surtout en cas de diabète.",
-            "توصي منظمة الصحة العالمية بأن تقل السكريات الحرة (السكر المضاف، وكذلك سكر العصائر ومركزات الفواكه) عن 10% من طاقة اليوم، والأفضل أقل من 5%. اقرأ الملصق، خاصة في حالة السكري.",
-            "منظمة الصحة العالمية كتنصح بلي السكر الحر (السكر الزايد، وحتى السكر ديال العصير والمركزات ديال الفواكه) مايفوتش 10% من الطاقة ديال النهار، والأحسن أقل من 5%. قرا العلبة، وخصوصًا إلا عندك مرض السكر."), "whoSugar"]
   ]
 },
 
@@ -843,15 +763,6 @@ tea: {
     ["A", T("Cœur et vaisseaux : une autre synthèse conclut que le thé n’est pas nocif et pourrait avoir un bénéfice modéré.",
             "القلب والشرايين: خلصت مراجعة شاملة أخرى إلى أن الشاي غير ضار وقد تكون له فائدة معتدلة.",
             "القلب والعروق: مراجعة أخرى قالت بلي أتاي ماضارش ويمكن تكون عندو فايدة متوسطة."), "keller21"],
-    ["S", T("Fer : le thé réduit fortement l’absorption du fer d’origine végétale. En cas d’anémie, buvez-le plutôt en dehors des repas.",
-            "الحديد: يقلل الشاي بشدة امتصاص الحديد النباتي. في حالة فقر الدم، اشربه بعيدًا عن الوجبات.",
-            "الحديد: أتاي كينقص بزاف من الحديد اللي كيدخل للجسم من الخضرة والقطاني. إلا عندك فقر الدم، شربو بعيد على الماكلة."), "hurrell99"],
-    ["S", T("Boissons très chaudes (plus de 65 °C) : elles sont classées « probablement cancérogènes » pour l’œsophage par le CIRC. Laissez tiédir avant de boire.",
-            "المشروبات الساخنة جدًا (أكثر من 65 درجة): صنّفتها الوكالة الدولية لأبحاث السرطان «مسرطنة محتملة» للمريء. اتركها تبرد قليلًا قبل شربها.",
-            "المشروبات اللي سخونين بزاف (كتر من 65 درجة): المنظمة الدولية ديال أبحاث السرطان صنفاتهم «يمكن يسببو السرطان» فالمريء. خليه يبرد شوية عاد شربو."), "loomis16"],
-    ["S", T("Le thé contient aussi de la caféine : tenez compte des limites de l’EFSA (400 mg par jour pour un adulte, 200 mg pendant la grossesse et l’allaitement).",
-            "يحتوي الشاي أيضًا على الكافيين، فراعِ حدود الهيئة الأوروبية لسلامة الأغذية (400 ملغ يوميًا للبالغ، و200 ملغ خلال الحمل والرضاعة).",
-            "أتاي حتى هو فيه الكافيين: رد البال للحدود ديال EFSA (400 ملغ فالنهار للكبير، و200 فالحمل والرضاعة)."), "efsa15"]
   ]
 },
 
@@ -867,9 +778,6 @@ ginseng: {
     ["A", T("Fatigue : une méta-analyse trouve une baisse de la fatigue chez des personnes atteintes de maladies chroniques.",
             "التعب: وجد تحليل تلوي انخفاض التعب لدى المصابين بأمراض مزمنة.",
             "العيا: تحليل ديال دراسات لقى بلي العيا كينقص عند الناس اللي عندهم أمراض مزمنة."), "zhu22"],
-    ["S", T("Effet indésirable le plus fréquent : l’insomnie. Le ginseng peut baisser la glycémie et interagir avec certains médicaments. Des experts le déconseillent aux enfants et pendant la grossesse et l’allaitement.",
-            "أكثر الأعراض الجانبية شيوعًا هو الأرق. وقد يخفض الجنسنغ سكر الدم ويتداخل مع بعض الأدوية، ويوصي بعض الخبراء بعدم استعماله للأطفال وأثناء الحمل والرضاعة.",
-            "العرض الجانبي اللي كيبان كتر هو قلة النعاس. والجنسنغ يقدر ينقص السكر ويتداخل مع شي دوايات. وشي خبراء كينصحو مايستعملوهش الدراري الصغار، والحاملة، واللي كتراضع."), "nccihGinseng"]
   ]
 },
 
@@ -931,12 +839,6 @@ vinegar: {
 cing: {
   n: T("Réglisse et cannelle cassia", "عرق السوس والقرفة الصينية", "عرق السوس والقرفة الصينية"),
   e: [
-    ["S", T("Réglisse : une consommation régulière, même modérée, peut augmenter la tension et faire baisser le potassium (méta-analyse). En grande quantité, elle est déconseillée pendant la grossesse.",
-            "عرق السوس: قد يرفع تناوله المنتظم، ولو بكميات معتدلة، ضغط الدم ويخفض البوتاسيوم (تحليل تلوي). ولا يُنصح به بكميات كبيرة أثناء الحمل.",
-            "عرق السوس: إلا تشرب بانتظام، حتى بشوية، يقدر يطلع الضغط وينقص البوتاسيوم (تحليل ديال دراسات). وبزاف منو ماشي مزيان فالحمل."), "penninkilampi17 nccihLicorice"],
-    ["S", T("Cannelle cassia : elle contient de la coumarine. Les gros consommateurs peuvent atteindre la dose journalière tolérable, fixée pour protéger le foie.",
-            "القرفة الصينية (كاسيا): تحتوي على الكومارين، وقد يصل كثيرو الاستهلاك إلى الجرعة اليومية المسموح بها، المحددة لحماية الكبد.",
-            "القرفة الصينية (كاسيا): فيها الكومارين، واللي كياكل منها بزاف يقدر يوصل للحد اليومي اللي دارو باش يحميو الكبدة."), "abraham10"]
   ]
 },
 
@@ -959,12 +861,6 @@ noni: {
     ["A", T("Une revue des études chez l’humain rapporte des effets potentiels, mais toutes ont utilisé le même jus de Polynésie française : d’autres produits de noni peuvent avoir une composition et des effets différents.",
             "تذكر مراجعة للدراسات على البشر تأثيرات محتملة، لكنها استعملت كلها العصير نفسه من بولينيزيا الفرنسية، وقد تختلف منتجات النوني الأخرى في تركيبها وتأثيراتها.",
             "مراجعة ديال الدراسات على الناس كتهضر على شي تأثيرات ممكنة، ولكن كاملين استعملو نفس العصير من بولينيزيا؛ يعني منتوجات النوني الأخرى يقدرو يكونو مختالفين."), "west18"],
-    ["S", T("Foie : plusieurs cas d’atteinte du foie ont été rapportés après quelques semaines de jus ou de thé de noni, dont un garçon de 14 ans ; le lien n’est pas toujours certain. Évitez-le en cas de maladie du foie.",
-            "الكبد: سُجّلت عدة حالات إصابة للكبد بعد بضعة أسابيع من شرب عصير النوني أو شايه، منها حالة طفل عمره 14 سنة، والعلاقة ليست مؤكدة دائمًا. تجنّبه إذا كنت مريض الكبد.",
-            "الكبدة: تسجلو شي حالات ديال مشاكل فالكبدة من بعد سيمانات ديال عصير ولا أتاي النوني، منهم ولد عندو 14 عام، والعلاقة ماشي ديما مؤكدة. بعد منو إلا عندك مشكل فالكبدة."), "nccihNoni yu11"],
-    ["S", T("Potassium : le jus de noni en contient à peu près autant que le jus d’orange. Maladie des reins, régime pauvre en potassium, ou médicaments qui augmentent le potassium ou baissent la tension : demandez l’avis d’un médecin.",
-            "البوتاسيوم: يحتوي عصير النوني على كمية قريبة من عصير البرتقال. في حالة أمراض الكلى أو حمية قليلة البوتاسيوم أو أدوية ترفع البوتاسيوم أو تخفض الضغط، استشر الطبيب.",
-            "البوتاسيوم: عصير النوني فيه تقريبًا بحال عصير الليمون (البرتقال). إلا عندك مشكل فالكلاوي، ولا ممنوع عليك البوتاسيوم، ولا كتاخد دوا كيطلع البوتاسيوم ولا كينقص الضغط: سول الطبيب."), "mueller00 nccihNoni"]
   ]
 },
 
@@ -980,9 +876,6 @@ hibiscus: {
     ["A", T("Cholestérol : une autre méta-analyse ne trouve pas d’effet significatif sur les lipides sanguins.",
             "الكوليسترول: لم يجد تحليل تلوي آخر أي تأثير يُذكر على دهون الدم.",
             "الكوليسترول: تحليل آخر مالقا حتى تأثير واضح على الدهون فالدم."), "aziz13"],
-    ["S", T("Comme il peut baisser la tension, prévenez votre médecin si vous êtes traité(e) pour l’hypertension.",
-            "بما أنه قد يخفض الضغط، أخبر طبيبك إذا كنت تتعالج من ارتفاع الضغط.",
-            "حيت يقدر ينقص الضغط، علّم الطبيب ديالك إلا كنتي كتداوى من الضغط."), "serban15"]
   ]
 },
 
@@ -1008,18 +901,12 @@ aloe_oral: {
     ["A", T("Glycémie : une méta-analyse suggère une amélioration chez les personnes prédiabétiques ou atteintes de diabète de type 2, avec des preuves de faible qualité.",
             "سكر الدم: يشير تحليل تلوي إلى تحسّن لدى من هم في مرحلة ما قبل السكري أو المصابين بالسكري من النوع 2، بأدلة ضعيفة الجودة.",
             "السكر: تحليل ديال دراسات كيقول يمكن يحسن السكر عند اللي قريبين لمرض السكر ولا عندهم النوع 2، ولكن الأدلة ضعيفة."), "suksomboon16"],
-    ["S", T("Le latex d’aloe (partie externe de la feuille) peut provoquer crampes et diarrhée, et l’extrait de feuille entière est classé « cancérogène possible ». Par voie orale, l’aloe est déconseillé pendant la grossesse et l’allaitement.",
-            "قد يسبب لاتكس الألوفيرا (الطبقة الخارجية للورقة) تقلصات وإسهالًا، ويُصنّف مستخلص الورقة الكاملة «مسرطنًا محتملًا». ولا يُنصح بشرب الألوفيرا أثناء الحمل والرضاعة.",
-            "اللاتكس ديال الألوفيرا (القشرة ديال الورقة) يقدر يدير التقلصات والإسهال، والمستخلص ديال الورقة كاملة مصنف «يمكن يسبب السرطان». وماشي مزيان تشربها فالحمل والرضاعة."), "nccihAloe"]
   ]
 },
 
 salt: {
   n: T("Sel", "الملح", "الملحة"),
   e: [
-    ["S", T("L’OMS recommande moins de 5 g de sel par jour pour un adulte, soit à peine une cuillère à café. Les sachets d’assaisonnement peuvent en contenir beaucoup : vérifiez l’étiquette et n’en mettez qu’une partie si besoin.",
-            "توصي منظمة الصحة العالمية بأقل من 5 غرامات من الملح يوميًا للبالغ، أي أقل من ملعقة صغيرة. وقد تحتوي أكياس التوابل على كمية كبيرة منه، فتحقق من الملصق واستعمل جزءًا منها عند الحاجة.",
-            "منظمة الصحة العالمية كتنصح بأقل من 5 غرام فالنهار للكبير، يعني أقل من معلقة صغيرة. والباكيات ديال التوابل يقدر يكون فيهم بزاف: شوف العلبة وحط غير شوية إلا بغيتي."), "whoSalt"]
   ]
 },
 
@@ -1038,9 +925,6 @@ oralcare: {
     ["N", T("Aucune étude sur le Ganoderma dans un dentifrice n’a été trouvée sur PubMed (décembre 2026).",
             "لم يُعثر على أي دراسة في PubMed حول الغانوديرما في معجون الأسنان (دجنبر 2026).",
             "مالقينا حتى دراسة فPubMed على الغانوديرما فمعجون السنان (دجنبر 2026)."), "srchGanoTooth"],
-    ["S", T("Si votre dentifrice ne contient pas de fluor, demandez à votre dentiste comment protéger vos dents des caries.",
-            "إذا كان معجونك لا يحتوي على الفلورايد، اسأل طبيب الأسنان عن طريقة حماية أسنانك من التسوس.",
-            "إلا كان المعجون ديالك مافيهش الفليور، سول طبيب السنان كيفاش تحمي سنانك من السوسة."), "walsh19"]
   ]
 },
 
@@ -1065,9 +949,6 @@ teatree: {
     ["B", T("Acné : dans un essai contre placebo, un gel à 5 % d’huile de tea tree a réduit l’acné légère à modérée.",
             "حب الشباب: في تجربة مقارنة بدواء وهمي، خفّف جل يحتوي على 5% من زيت شجرة الشاي حب الشباب الخفيف إلى المتوسط.",
             "الحبوب: فتجربة مقارنة مع دوا وهمي، جيل فيه 5% ديال زيت التي تري نقص الحبوب الخفاف والمتوسطين."), "enshaieh07"],
-    ["S", T("Allergie : environ 1,4 % des patients testés en dermatologie réagissent à l’huile de tea tree. Ne l’avalez jamais.",
-            "الحساسية: نحو 1,4% من المرضى الذين خضعوا لاختبارات الجلد يتحسسون من زيت شجرة الشاي. لا تبتلعه أبدًا.",
-            "الحساسية: تقريبًا 1,4% من المرضى اللي دارو تحاليل الحساسية عند طبيب الجلد كيتحسسو من زيت التي تري. وعمرك ما تبلعو."), "larson12 nccihTeaTree"]
   ]
 },
 
@@ -1275,9 +1156,9 @@ const P = [
        "حبة البركة (<i>Nigella sativa</i>)، والفلفل الأسود (<i>Piper nigrum</i>)، والقرنفل (<i>Eugenia caryophyllus</i>).",
        "السانوج (<i>Nigella sativa</i>)، والإبزار (<i>Piper nigrum</i>)، والقرنفل (<i>Eugenia caryophyllus</i>)."),
   m: ["nigella"],
-  o: T("Gélules de nigelle, avec poivre noir et clou de girofle. DXN rappelle son nom traditionnel, « Habbatul Barakah » (la graine de la bénédiction), et indique qu’elle ne contient ni conservateur ni colorant. DXN la dit adaptée à tous les âges : pour un enfant, demandez d’abord l’avis d’un médecin.",
-       "كبسولات حبة البركة مع الفلفل الأسود والقرنفل. تذكّر DXN باسمها التقليدي «حبة البركة»، وتشير إلى خلوها من المواد الحافظة والملونات. وتقول DXN إنها مناسبة لكل الأعمار، لكن استشر الطبيب أولًا قبل إعطائها لطفل.",
-       "كبسولات ديال السانوج مع الإبزار والقرنفل. DXN كتفكر بالسمية التقليدية ديالو «حبة البركة»، وكتقول مافيهش مواد حافظة ولا ملونات. DXN كتقول صالح لكاع الأعمار، ولكن للدراري الصغار سول الطبيب قبل."),
+  o: T("Gélules de nigelle, avec poivre noir et clou de girofle. DXN rappelle son nom traditionnel, « Habbatul Barakah » (la graine de la bénédiction), et indique qu’elle ne contient ni conservateur ni colorant. DXN la dit adaptée à tous les âges.",
+       "كبسولات حبة البركة مع الفلفل الأسود والقرنفل. تذكّر DXN باسمها التقليدي «حبة البركة»، وتشير إلى خلوها من المواد الحافظة والملونات. وتقول DXN إنها مناسبة لكل الأعمار.",
+       "كبسولات ديال السانوج مع الإبزار والقرنفل. DXN كتفكر بالسمية التقليدية ديالو «حبة البركة»، وكتقول مافيهش مواد حافظة ولا ملونات. DXN كتقول صالح لكاع الأعمار."),
   u: U_CAPS },
 { id: "potenzhi", c: "plants", n: "DXN Potenzhi", k: "HF043 HF044",
   p: T("30 ou 90 gélules de 370 mg", "30 أو 90 كبسولة من 370 ملغ", "30 ولا 90 كبسولة ديال 370 ملغ"),
@@ -1343,9 +1224,9 @@ const P = [
        "الأساس: قهوة ومسحوق شاي الأولونغ، مع الغانوديرما في معظم الأنواع. Lingzhi Coffee Mix 3 in 1 و3 in 1 Lite (أخف)؛ Lingzhi Coffee Mix 2 in 1؛ Lingzhi Black Coffee Mix (بدون سكر مضاف)؛ Cordyceps Coffee Mix 3 in 1 (كورديسيبس)؛ Zhi Mocha Mix (كاكاو)؛ Vita Cafe Mix (تونغكات علي وجنسنغ)؛ Eu Cafe Mix (غانوديرما وتونغكات علي)؛ White Coffee Zhino Mix.",
        "الأساس: قهوة وغبرة أتاي الأولونغ، مع الغانوديرما فأغلب الأنواع. Lingzhi Coffee Mix 3 in 1 و3 in 1 Lite (خفيفة)؛ Lingzhi Coffee Mix 2 in 1؛ Lingzhi Black Coffee Mix (بلا سكر)؛ Cordyceps Coffee Mix 3 in 1 (كورديسيبس)؛ Zhi Mocha Mix (كاكاو)؛ Vita Cafe Mix (تونغكات علي وجنسنغ)؛ Eu Cafe Mix (غانوديرما وتونغكات علي)؛ White Coffee Zhino Mix."),
   m: ["coffee", "tea", "sugar", "ganoderma", "cordyceps", "tongkat", "ginseng", "cocoa"],
-  o: T("Une gamme de cafés instantanés qui mélangent café et thé oolong. La version « Black » est annoncée sans sucre ajouté ; pour les autres, vérifiez le sucre sur l’étiquette. Vita Cafe et Eu Cafe contiennent du tongkat ali (et du ginseng pour Vita Cafe) : demandez conseil avant d’en donner à un enfant ou pendant la grossesse.",
-       "مجموعة من القهوة سريعة الذوبان تمزج القهوة بشاي الأولونغ. نسخة «Black» معلنة بدون سكر مضاف، أما الأنواع الأخرى فتحقق من السكر على الملصق. يحتوي Vita Cafe وEu Cafe على تونغكات علي (والجنسنغ في Vita Cafe)، فاستشر مختصًا قبل إعطائهما لطفل أو أثناء الحمل.",
-       "مجموعة ديال القهوة اللي كتدوب، فيها القهوة مخلطة مع أتاي الأولونغ. النوع «Black» مكتوب بلا سكر؛ والأنواع الأخرى شوف السكر فالعلبة. Vita Cafe وEu Cafe فيهم تونغكات علي (وVita Cafe فيها حتى الجنسنغ): سول قبل ما تعطيهم لشي دري صغير ولا إلا كنتي حاملة."),
+  o: T("Une gamme de cafés instantanés qui mélangent café et thé oolong. La version « Black » est annoncée sans sucre ajouté ; pour les autres, vérifiez le sucre sur l’étiquette. Vita Cafe et Eu Cafe contiennent du tongkat ali (et du ginseng pour Vita Cafe).",
+       "مجموعة من القهوة سريعة الذوبان تمزج القهوة بشاي الأولونغ. نسخة «Black» معلنة بدون سكر مضاف، أما الأنواع الأخرى فتحقق من السكر على الملصق. يحتوي Vita Cafe وEu Cafe على تونغكات علي (والجنسنغ في Vita Cafe).",
+       "مجموعة ديال القهوة اللي كتدوب، فيها القهوة مخلطة مع أتاي الأولونغ. النوع «Black» مكتوب بلا سكر؛ والأنواع الأخرى شوف السكر فالعلبة. Vita Cafe وEu Cafe فيهم تونغكات علي (وVita Cafe فيها حتى الجنسنغ)."),
   u: T("1 sachet dans une tasse d’eau chaude, selon l’étiquette ; laissez tiédir avant de boire.",
        "يُذاب كيس واحد في فنجان ماء ساخن حسب الملصق، ويُترك ليبرد قليلًا قبل الشرب.",
        "باكية وحدة فكاس ديال الما السخون، على حساب العلبة؛ خليها تبرد شوية عاد شربها.") },
@@ -1436,9 +1317,9 @@ const P = [
   o: T("Boisson chocolatée instantanée au reishi.",
        "مشروب شوكولاتة سريع التحضير بالريشي.",
        "مشروب ديال الشوكولا كيدوب، بالريشي."),
-  u: T("1 sachet dans une tasse d’eau chaude, selon l’étiquette. Le reishi n’a pas été étudié chez l’enfant : demandez conseil avant de lui en donner.",
-       "كيس واحد في فنجان ماء ساخن حسب الملصق. لم يُدرس الريشي لدى الأطفال، فاستشر مختصًا قبل إعطائه لطفل.",
-       "باكية وحدة فكاس ديال الما السخون على حساب العلبة. الريشي ماتقراش عليه عند الدراري الصغار: سول قبل ما تعطيه لولدك.") },
+  u: T("1 sachet dans une tasse d’eau chaude, selon l’étiquette.",
+       "كيس واحد في فنجان ماء ساخن حسب الملصق.",
+       "باكية وحدة فكاس ديال الما السخون على حساب العلبة.") },
 { id: "cordypine", c: "drinks", n: "DXN Cordypine", k: "FB053",
   p: T("Bouteille de 285 ml", "قنينة 285 مل", "قرعة ديال 285 مل"),
   i: T("Cordyceps et jus d’ananas fermenté naturellement.", "كورديسيبس وعصير أناناس مخمّر طبيعيًا.", "الكورديسيبس وعصير الأناناس مخمّر بشكل طبيعي."),
@@ -1482,9 +1363,9 @@ const P = [
   o: T("Mélange de plantes chinoises à cuire en soupe. DXN indique qu’il ne contient ni conservateur ni sodium ajouté.",
        "خليط من الأعشاب الصينية يُطهى على شكل حساء. تشير DXN إلى خلوه من المواد الحافظة والصوديوم المضاف.",
        "خليط ديال العشوب الشينوية كيطيب بحال الشوربة. DXN كتقول مافيهش مواد حافظة ولا ملحة زايدة."),
-  u: T("Faites cuire en soupe selon les instructions de l’étiquette. À éviter en cas d’hypertension, à cause de la réglisse.",
-       "يُطهى على شكل حساء حسب تعليمات الملصق. يُتجنَّب في حالة ارتفاع الضغط بسبب عرق السوس.",
-       "طيبو بحال الشوربة على حساب اللي مكتوب فالعلبة. بعد منو إلا عندك الضغط، بسبب عرق السوس.") },
+  u: T("Faites cuire en soupe selon les instructions de l’étiquette.",
+       "يُطهى على شكل حساء حسب تعليمات الملصق.",
+       "طيبو بحال الشوربة على حساب اللي مكتوب فالعلبة.") },
 { id: "vcol", c: "drinks", n: "DXN VCO-L", k: "FB303",
   p: T("Bouteille de 285 ml", "قنينة 285 مل", "قرعة ديال 285 مل"),
   i: T("Huile de coco vierge et extrait de <i>Ganoderma lucidum</i>.", "زيت جوز الهند البكر ومستخلص <i>Ganoderma lucidum</i>.", "زيت الكوكو البكر ومستخلص <i>Ganoderma lucidum</i>."),
@@ -1579,9 +1460,9 @@ const P = [
        "ستعملو بحال العطرية الأخرى، فالطواجن والشربة والشرمولة.") },
 { id: "creamer", c: "pantry", n: "DXN Non Dairy Creamer", k: "FB361",
   p: T("30 sachets de 5 g", "30 كيسًا من 5 غ", "30 باكية ديال 5 غرام"),
-  i: T("Composition non publiée sur la fiche eWorld Maroc : vérifiez l’étiquette, notamment en cas d’allergie au lait.",
-       "التركيبة غير منشورة في صفحة eWorld المغرب: تحقق من الملصق، خاصة في حالة حساسية الحليب.",
-       "المكونات ماكايناش فالصفحة ديال eWorld المغرب: شوف العلبة، وخصوصًا إلا عندك الحساسية من الحليب."),
+  i: T("Composition non publiée sur la fiche eWorld Maroc : vérifiez l’étiquette.",
+       "التركيبة غير منشورة في صفحة eWorld المغرب: تحقق من الملصق.",
+       "المكونات ماكايناش فالصفحة ديال eWorld المغرب: شوف العلبة."),
   m: [],
   o: T("Poudre pour blanchir le café ou le thé, présentée comme non laitière.",
        "مسحوق لتبييض القهوة أو الشاي، يُقدَّم على أنه غير حليبي.",
@@ -1597,9 +1478,9 @@ const P = [
   u: T("Comme une confiture : en petite quantité, sur du pain ou dans des pâtisseries.", "مثل أي مربى: بكمية قليلة على الخبز أو في الحلويات.", "بحال شي كونفيتور: شوية على الخبز ولا فالحلويات.") },
 { id: "coffeepinecake", c: "pantry", n: "DXN Coffeepine Cake", k: "FB355",
   p: T("10 paquets de 45 g", "10 علب من 45 غ", "10 باكيات ديال 45 غرام"),
-  i: T("Composition non publiée sur la fiche eWorld Maroc : d’après le nom, gâteau au café et à l’ananas. Vérifiez l’étiquette (sucre, allergènes).",
-       "التركيبة غير منشورة في صفحة eWorld المغرب: حسب الاسم، كعكة بالقهوة والأناناس. تحقق من الملصق (السكر ومسببات الحساسية).",
-       "المكونات ماكايناش فالصفحة ديال eWorld المغرب: من السمية، كيكة بالقهوة والأناناس. شوف العلبة (السكر وشنو فيها من حوايج الحساسية)."),
+  i: T("Composition non publiée sur la fiche eWorld Maroc : d’après le nom, gâteau au café et à l’ananas.",
+       "التركيبة غير منشورة في صفحة eWorld المغرب: حسب الاسم، كعكة بالقهوة والأناناس.",
+       "المكونات ماكايناش فالصفحة ديال eWorld المغرب: من السمية، كيكة بالقهوة والأناناس."),
   m: [],
   o: T("Petit gâteau emballé, au café et à l’ananas d’après son nom.",
        "كعكة صغيرة مغلفة، بالقهوة والأناناس حسب اسمها.",
@@ -1758,7 +1639,6 @@ const P = [
 
 // ---------- Rendering ----------
 const LANGS = { fr: ["fr", "ltr"], ar: ["ar", "rtl"], dj: ["ar-MA", "rtl"] };
-const CARE = ["care", "skin"], NO_GEN = ["pantry"];
 const WA = "https://wa.me/212690977524?text=";
 let lang = "ar", cat = "all";
 const $ = s => document.querySelector(s);
@@ -1785,27 +1665,16 @@ function footprint(items) {
 }
 
 function research(p) {
-  const ids = p.m.filter(id => M[id].e.some(e => e[0] !== "S"));
+  const ids = p.m.filter(id => M[id].e.length);
   if (!ids.length) return `<p>${tx(U.noMod)}</p>`;
   return `<p class="note">${tx(U.dxnNote)}</p>` + ids.map((id, j) => {
-    const md = M[id], items = md.e.filter(e => e[0] !== "S");
+    const md = M[id], items = md.e;
     return `<details class="mod"${j ? "" : " open"}><summary>${tx(md.n)}${footprint(items)}</summary>` +
       (md.w ? `<p class="mw">${tx(md.w)}</p>` : "") + `<ul class="ev">${items.map(item).join("")}</ul></details>`;
   }).join("");
 }
 
-function safety(p) {
-  const seen = new Set();
-  let html = p.m.map(id => {
-    const items = M[id].e.filter(([l, , r]) => l === "S" && !seen.has(r) && seen.add(r));
-    return items.length ? `<p class="sg">${tx(M[id].n)}</p><ul class="ev">${items.map(item).join("")}</ul>` : "";
-  }).join("");
-  const gen = CARE.includes(p.c) ? U.safeTop : NO_GEN.includes(p.c) ? null : U.safeGen;
-  if (gen) html += `<ul class="ev"><li>${lv("S")}<span>${tx(gen)}</span></li></ul>`;
-  return html ? `<h3>${tx(U.hSafe)}</h3>` + html : "";
-}
-
-// The inside of a card: what it is and what it can do first, its precautions last. Built only when the card is first opened: closed cards are most of the page.
+// The inside of a card: what it is and what it can do first, then the evidence. No precautions: the owner wants only the one side-effects line at the end of the page. Built only when the card is first opened: closed cards are most of the page.
 function body(p) {
   const codes = p.k.split(" ").filter(Boolean).map(k => link("https://eworld.dxn2u.com/products/detail/?prdcd=" + k, k)).join(" ");
   return `<p>${tx(p.o)}</p>
@@ -1814,7 +1683,6 @@ function body(p) {
 <h3>${tx(U.hSci)}</h3>${research(p)}
 <h3>${tx(U.hUse)}</h3><p>${tx(p.u)}</p>
 <p class="src">${p.ma === 0 ? tx(U.avail0) : tx(U.avail1) + " " + codes} ${link("https://www.dxn2u.com/product/products.php?cat_id=" + C[p.c][1], tx(U.srcCat))}</p>
-${safety(p)}
 <p class="dsc">${tx(U.discShort)}</p>
 <div class="acts"><a class="ask" href="${WA + encodeURIComponent(tx(U.askMsg).replace("{n}", p.n))}" target="_blank" rel="noopener">${waIco}${tx(U.ask)}</a>
 <button type="button" class="act" data-do="share">${ico("share")}<span aria-live="polite">${tx(U.share)}</span></button>
