@@ -1913,7 +1913,7 @@ go();
   t.innerHTML = body(P[0]);
   console.assert(decodeURIComponent(t.querySelector(".ask").href).includes(P[0].n), "ask link names the product");
   // The owner wants no links to DXN's own sites (11 Dec 2026).
-  console.assert([...document.links, ...t.querySelectorAll("a")].every(a => !/dxn/i.test(a.hostname)), "no links to DXN sites");
+  console.assert([...document.links, ...t.querySelectorAll("a")].every(a => a.hostname === location.hostname || !/dxn/i.test(a.hostname)), "no links to DXN sites"); // the site's own address contains "dxn"
   console.assert(codes.size === 101, "eWorld Morocco listed 101 items on 10 Dec 2026; codes here: " + codes.size);
   console.info("Self-check done:", P.length, "products,", Object.keys(M).length, "ingredients,", Object.keys(R).length, "sources.");
 })();
