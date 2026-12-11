@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>خديجة DXN</title>
-<meta name="description" content="دليل خديجة لمنتجات DXN بثلاث لغات (العربية والدارجة والفرنسية): المكونات، ومستوى الدليل العلمي مع مصادر PubMed، وطريقة الاستعمال والاحتياطات. دليل مستقل وغير رسمي.">
+<meta name="description" content="دليل خديجة لمنتجات DXN بثلاث لغات (العربية والدارجة والفرنسية): المكونات، ومستوى الدليل العلمي مع مصادر PubMed، وطريقة الاستعمال. دليل مستقل وغير رسمي.">
 <meta name="theme-color" content="#17145A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317145A'/%3E%3Cpath fill='%23fff' d='M6.37 25.5V25.25H6.47Q7.39 25.25 7.94 24.69Q8.5 24.13 8.5 23.22V8.78Q8.5 7.87 7.94 7.31Q7.39 6.75 6.47 6.75H6.37V6.5H14.15V6.75H14.05Q13.14 6.75 12.58 7.31Q12.02 7.87 12.02 8.78V15.06L18.51 9.19Q19.55 8.25 19.55 7.5Q19.55 6.75 18.38 6.75H18.36V6.5H23.73V6.75Q23.22 6.78 22.52 6.98Q21.83 7.18 21.14 7.5Q20.46 7.82 19.98 8.25L14.61 13.19L23.6 23.98Q24.06 24.54 24.59 24.89Q25.12 25.25 25.63 25.25V25.5H18.13V25.25Q19.19 25.25 19.46 24.83Q19.72 24.41 19.17 23.75L12.02 15.19V23.22Q12.02 24.13 12.58 24.69Q13.14 25.25 14.05 25.25H14.15V25.5Z'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/rakkas-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,7 +15,7 @@
 @font-face{font-family:Gloock;src:url(fonts/gloock-400-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Until Gloock arrives, Georgia stands in at Gloock's width and line metrics, so the title does not jump when it swaps. */
 @font-face{font-family:"Gloock fallback";src:local("Georgia"),local("Noto Serif"),local("Times New Roman");size-adjust:104.1%;ascent-override:93.6%;descent-override:21.6%;line-gap-override:0%}
-:root{--serif:Gloock,"Gloock fallback",Georgia,serif;--arabic:Rakkas,system-ui,"Segoe UI","Noto Naskh Arabic",serif;--ink:#1B1A3A;--muted:#5A5D7C;--paper:#F5F5FB;--card:#fff;--line:#E2E3EF;--maj:#3B36B0;--maj-deep:#2C2891;--maj-tint:#EEEDFC;--maj-edge:#C9C6F0;--night:#17145A;--mint:#1E7A55;--saf:#8A5A00;--glow:#F6C453;--har:#B3261E;--wa:#1DA851;--wa-deep:#168A43;--lift:0 0 0 1px rgba(27,26,58,.06),0 1px 2px rgba(27,26,58,.05),0 12px 28px -18px rgba(27,26,58,.3);--ease:cubic-bezier(.16,1,.3,1);interpolate-size:allow-keywords}
+:root{--serif:Gloock,"Gloock fallback",Georgia,serif;--arabic:Rakkas,system-ui,"Segoe UI","Noto Naskh Arabic",serif;--ink:#1B1A3A;--muted:#5A5D7C;--paper:#F5F5FB;--card:#fff;--line:#E2E3EF;--maj:#3B36B0;--maj-deep:#2C2891;--maj-tint:#EEEDFC;--maj-edge:#C9C6F0;--night:#17145A;--mint:#1E7A55;--saf:#8A5A00;--glow:#F6C453;--har:#B3261E;--wa:#1DA851;--wa-deep:#168A43;--lift:0 0 0 1px rgba(27,26,58,.06),0 1px 2px rgba(27,26,58,.05),0 12px 28px -18px rgba(27,26,58,.3);--ease:cubic-bezier(.16,1,.3,1);--bar:3.5rem;interpolate-size:allow-keywords}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper);scrollbar-color:#BDBBE6 var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -33,15 +33,19 @@ a:hover{text-decoration-thickness:2px}
 .skip:focus{transform:none}
 #main:focus{outline:none}
 
-/* Liquid glass: only for the floating controls. A translucent body that blurs what is behind it,
-   a bright rim where light catches the edge, and a soft shadow that lifts it off the scene. */
-.glass{position:relative;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.14),0 12px 30px -16px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+/* Glass pills on the night: a translucent body, a bright rim where light catches the edge, and a soft shadow.
+   No backdrop blur: over the plain night it would change nothing and still cost the phone work. */
+.glass{position:relative;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.14),0 12px 30px -16px rgba(0,0,0,.55)}
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.06) 36%,rgba(255,255,255,0) 64%,rgba(255,255,255,.38));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 
 /* The title card: one matte Majorelle night, so the lettering carries it alone. */
-.scene{position:relative;z-index:5;overflow:hidden;color:#fff;border-radius:0 0 2rem 2rem;background:var(--night)}
-.top{position:relative;z-index:2}
-.top-in{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .75rem;padding-block:.75rem .35rem}
+.scene{position:relative;z-index:5;overflow:hidden;color:#fff;border-radius:0 0 2rem 2rem;background:var(--night);padding-top:calc(var(--bar) + env(safe-area-inset-top,0px))}
+/* The top bar holds only the wordmark, centred. Night glass over the title card (unseen on the plain night, it frosts the title
+   scrolling under it), pale glass over the products. It is thin, so its blur stays cheap. */
+.top{position:fixed;inset:0 0 auto;z-index:10;display:grid;place-items:center;height:calc(var(--bar) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:rgba(23,20,90,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .3s var(--ease),box-shadow .3s,color .3s}
+.top.solid{color:var(--ink);background:rgba(245,245,251,.78);box-shadow:0 1px 0 rgba(27,26,58,.07),0 10px 30px -24px rgba(27,26,58,.5)}
+.top.solid :focus-visible{outline-color:var(--maj)}
+.top.solid .brand small{color:var(--muted)}
 /* The wordmark: her name in the title's typeface, and the range it covers set small on the same baseline. */
 .brand{display:inline-flex;align-items:baseline;gap:.5rem;padding-block:.45rem;color:inherit;text-decoration:none;line-height:1}
 .brand b{font:400 1.62rem/1 var(--serif);letter-spacing:-.01em}
@@ -49,18 +53,15 @@ a:hover{text-decoration-thickness:2px}
 html[dir=rtl] :is(h1,.brand b,.cta h2){font-family:var(--arabic);letter-spacing:0}
 html[dir=rtl] .brand b{font-size:1.8rem}
 .brand small{font-size:.72rem;font-weight:700;letter-spacing:.18em;margin-right:-.18em;color:#B9B6E6}
-.call{display:inline-flex;align-items:center;gap:.5rem;margin-inline-start:auto;min-height:2.75rem;padding:.25rem;padding-inline-end:.95rem;border-radius:999px;color:inherit;text-decoration:none;font-weight:650;font-size:.95rem;letter-spacing:.03em;font-variant-numeric:tabular-nums}
-.langs{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border-radius:999px}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:.75rem;padding:3px;border-radius:999px}
 .langs button{position:relative;z-index:1;border:0;background:none;color:inherit;font:inherit;font-size:.93rem;padding:.3rem .9rem;border-radius:999px;cursor:pointer;min-height:2.75rem}
 .langs button:hover{background:rgba(255,255,255,.12)}
 .langs button[aria-pressed=true]{background:#fff;color:var(--maj);font-weight:700;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
 .wa{display:grid;place-items:center;flex:none;width:2.15rem;height:2.15rem;border-radius:50%;background:var(--wa);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .wa svg{width:1.2rem;height:1.2rem;fill:currentColor}
-/* The smallest phones (320px): brand and phone number still share one row. */
-@media (max-width:22.5rem){.top-in{column-gap:.5rem}.brand{gap:.4rem}.brand b{font-size:1.42rem}.call{font-size:.88rem;letter-spacing:.01em;padding-inline-end:.75rem;gap:.4rem}}
 
-/* The title card: the guide's name set large in the reader's language, what it offers, then the WhatsApp pill. */
-.hero{padding:2.5rem 0 2.75rem}
+/* The title card: the language switch, the guide's name set large in the reader's language, what it offers, then the WhatsApp pill. */
+.hero{padding:.75rem 0 2.75rem}
 .hero .wrap{display:grid;gap:1.75rem}
 h1{margin:0;font:400 clamp(2.6rem,12vw,6rem)/1 var(--serif);letter-spacing:-.018em;text-wrap:balance}
 html[dir=rtl] h1{font-size:clamp(2.9rem,13.5vw,5.75rem);line-height:1.32}
@@ -73,7 +74,7 @@ html[dir=rtl] h1{font-size:clamp(2.9rem,13.5vw,5.75rem);line-height:1.32}
 .join .wa svg{width:1.6rem;height:1.6rem}
 .join b{display:block;font-weight:700;line-height:1.35}
 .join-n{display:block;font-size:1.08rem;font-weight:650;letter-spacing:.05em;color:#E6E4FF;font-variant-numeric:tabular-nums}
-:is(.call,.join):hover{background:rgba(255,255,255,.2)}
+.join:hover{background:rgba(255,255,255,.2)}
 
 /* Search and categories. */
 .layout{display:grid;gap:1rem;padding-block:1.5rem 2.5rem}
@@ -202,36 +203,36 @@ html[dir=rtl] .cta h2{line-height:1.45}
 .foot .cta p{margin:0;max-width:46ch;color:#DEDCF9;font-size:1.06rem}
 .cta .join{margin-top:.75rem}
 
-/* Floating buttons: search bottom-left (phones only), WhatsApp bottom-right, the same side in every language. */
+/* Floating buttons: search bottom-left (phones only), WhatsApp bottom-right, the same side in every language.
+   No blur behind them: a blurred button over a scrolling list is redrawn on every frame. */
 .fab,.wa-fab{position:fixed;z-index:6;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:3.5rem;height:3.5rem;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;cursor:pointer}
-.fab{left:max(1rem,env(safe-area-inset-left));background:rgba(23,20,90,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.14),0 12px 28px -12px rgba(23,20,90,.85);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
-.fab[hidden]{display:none}
+.fab{left:max(1rem,env(safe-area-inset-left));background:rgba(23,20,90,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.14),0 12px 28px -12px rgba(23,20,90,.85)}
+:is(.fab,.wa-fab)[hidden]{display:none}
 .fab .ico{stroke-width:2.2}
 .wa-fab{right:max(1rem,env(safe-area-inset-right));background:var(--wa);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 26px -10px rgba(8,70,35,.75)}
 .wa-fab:hover{background:var(--wa-deep)}
 .wa-fab svg{width:1.85rem;height:1.85rem;fill:currentColor}
 
-/* Motion: the title settles into focus once, like ink; everything else answers a touch. */
+/* Motion: the title rises into place once; everything else answers a touch. Only transform and opacity move, which phones animate cheaply. */
 @media (prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
 h1{animation:settle 1.1s var(--ease) both}
-.langs button,#cats button,.btn,.act,.ask,.fab,.wa-fab,.call,.join{transition:transform .12s var(--ease),background-color .15s,border-color .15s,color .15s,box-shadow .2s}
-:is(.langs button,#cats button,.btn,.act,.ask,.fab,.wa-fab,.call,.join):active{transform:scale(.96)}
+.langs button,#cats button,.btn,.act,.ask,.fab,.wa-fab,.join{transition:transform .12s var(--ease),background-color .15s,border-color .15s,color .15s,box-shadow .2s}
+:is(.langs button,#cats button,.btn,.act,.ask,.fab,.wa-fab,.join):active{transform:scale(.96)}
 .p{transition:box-shadow .35s var(--ease)}
 .p>summary::after{transition:background-size .3s var(--ease),transform .3s var(--ease)}
 .pic img{transition:transform .5s var(--ease)}
 details::details-content{block-size:0;opacity:0;overflow-y:clip;transition:block-size .22s var(--ease),opacity .15s ease-in,content-visibility .22s allow-discrete}
 details[open]::details-content{block-size:auto;opacity:1;transition:block-size .34s var(--ease),opacity .3s ease-out,content-visibility .34s allow-discrete}
-.fab:not([hidden]){animation:rise .3s var(--ease)}
+:is(.fab,.wa-fab):not([hidden]){animation:rise .3s var(--ease)}
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover){.p>summary:hover .pic img{transform:scale(1.05)}}
-@keyframes settle{from{opacity:0;transform:translateY(.12em);filter:blur(6px)}}
+@keyframes settle{from{opacity:0;transform:translateY(.12em)}}
 @keyframes rise{from{opacity:0;transform:translateY(.6rem)}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 
 @media (min-width:40rem){
-.top-in{flex-wrap:nowrap}
-.langs{flex:0 0 auto;display:flex}
+.langs{display:flex;justify-self:start}
 .grid{grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:1rem}
 .p>summary{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.75rem .4rem;padding:.5rem .5rem 1rem}
 .p>summary>.pic{grid-column:1/-1}
@@ -243,24 +244,14 @@ details[open]::details-content{block-size:auto;opacity:1;transition:block-size .
 .p[open]>summary::after{margin:0}
 }
 @media (min-width:52rem){
-.hero{padding:3.25rem 0 3.75rem}
+.hero{padding-bottom:3.75rem}
 .p[open]>.pb{padding-inline-start:14.6rem;max-width:58rem}
 }
-/* Wide screens: the bar stays at the top, clear over the scene and frosted once products scroll under it. */
+/* Wide screens: the title at the reading start; what the guide offers and the WhatsApp pill beside it. */
 @media (min-width:60rem){
-.scene{padding-top:4.25rem}
-.top{position:fixed;inset:0 0 auto;z-index:10;transition:background-color .3s var(--ease),box-shadow .3s,color .3s}
-.top-in{min-height:4.25rem;padding-block:.5rem}
-.top.solid{color:var(--ink);background:rgba(245,245,251,.78);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 1px 0 rgba(27,26,58,.07),0 10px 30px -24px rgba(27,26,58,.5)}
-.top.solid .glass{background:rgba(59,54,176,.06);box-shadow:inset 0 0 0 1px rgba(59,54,176,.14);-webkit-backdrop-filter:none;backdrop-filter:none}
-.top.solid .glass::before{opacity:0}
-.top.solid .langs button:hover,.top.solid .call:hover{background:rgba(59,54,176,.08)}
-.top.solid .langs button[aria-pressed=true]{background:var(--maj);color:#fff}
-.top.solid :focus-visible{outline-color:var(--maj)}
-.top.solid .brand small{color:var(--muted)}
-/* The title at the reading start; what the guide offers and the WhatsApp pill beside it. */
-.hero{padding:3.75rem 0 4.5rem}
+.hero{padding-bottom:4.5rem}
 .hero .wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;column-gap:clamp(2.5rem,5vw,5rem)}
+.langs{grid-column:1/-1}
 .layout{grid-template-columns:18rem minmax(0,1fr);align-items:start;gap:2rem;padding-top:2rem}
 .side{position:sticky;top:5.5rem;max-height:calc(100vh - 6.5rem);overflow-y:auto;scrollbar-width:thin;padding:.3rem;margin:-.3rem}
 #cats{flex-direction:column;gap:2px;overflow:visible;margin:0;padding:.35rem;background:#fff;border-radius:1rem;box-shadow:var(--lift)}
@@ -273,16 +264,17 @@ html[dir] #cats{-webkit-mask-image:none;mask-image:none}
 }
 /* People who ask for less transparency or more contrast get solid surfaces. */
 @media (prefers-reduced-transparency:reduce){
-.top.solid{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}
-.glass,.fab{-webkit-backdrop-filter:none;backdrop-filter:none;background:#2C2891}
+.top{background:var(--night);-webkit-backdrop-filter:none;backdrop-filter:none}
+.top.solid{background:var(--paper)}
+.glass,.fab{background:#2C2891}
 .glass::before{display:none}
 }
 @media (prefers-contrast:more){
-.glass,.fab{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--night);box-shadow:inset 0 0 0 2px #fff}
+.glass,.fab{background:var(--night);box-shadow:inset 0 0 0 2px #fff}
 .glass::before{display:none}
 .p,.how{box-shadow:0 0 0 2px var(--ink)}
-.top.solid{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 2px 0 var(--ink)}
-.top.solid .glass{box-shadow:inset 0 0 0 2px var(--ink)}
+.top{background:var(--night);-webkit-backdrop-filter:none;backdrop-filter:none}
+.top.solid{background:var(--paper);box-shadow:0 2px 0 var(--ink)}
 }
 </style>
 </head>
@@ -306,19 +298,14 @@ html[dir] #cats{-webkit-mask-image:none;mask-image:none}
 </svg>
 <a class="skip" href="#main" data-t="skip">انتقل إلى المنتجات</a>
 <header class="scene">
-<div class="top">
-<div class="wrap top-in">
-<a class="brand" href="#"><b data-t="brand">خديجة</b> <small>DXN</small></a>
-<a class="call glass wa-link" data-a="waLabel" href="https://wa.me/212690977524" target="_blank" rel="noopener"><span class="wa"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span dir="ltr">0690977524</span></a>
+<div class="top"><a class="brand" href="#"><b data-t="brand">خديجة</b> <small>DXN</small></a></div>
+<div class="hero">
+<div class="wrap">
 <div class="langs glass" role="group" aria-label="Langue / اللغة">
 <button type="button" data-l="fr" lang="fr">Français</button>
 <button type="button" data-l="ar" lang="ar">العربية</button>
 <button type="button" data-l="dj" lang="ar-MA">الدارجة</button>
 </div>
-</div>
-</div>
-<div class="hero">
-<div class="wrap">
 <h1 data-t="h1">دليل خديجة لمنتجات&nbsp;DXN</h1>
 <div class="intro">
 <p class="lead" data-t="lead">الريشي، السبيرولينا، الكورديسيبس، الحبة السوداء… اكتشف كنوز DXN الطبيعية: ما يمكن أن يقدّمه لك كل منتج في حياتك اليومية، مع الدراسات التي تدعمه.</p>
@@ -359,7 +346,7 @@ html[dir] #cats{-webkit-mask-image:none;mask-image:none}
 </div>
 </footer>
 <button type="button" class="fab" id="toSearch" hidden><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="vh" data-t="searchLabel"></span></button>
-<a class="wa-fab wa-link" data-a="waLabel" href="https://wa.me/212690977524" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<a class="wa-fab wa-link" data-a="waLabel" href="https://wa.me/212690977524" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 <script>
 "use strict";
 const T = (fr, ar, dj) => ({ fr, ar, dj });
@@ -1882,9 +1869,17 @@ addEventListener("hashchange", go);
 const fab = $("#toSearch");
 new IntersectionObserver(([e]) => { fab.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe($("#q"));
 fab.addEventListener("click", () => { $("#q").focus({ preventScroll: true }); $("#q").scrollIntoView({ block: "center" }); });
-// Wide screens: the top bar is clear over the dark header and turns frosted once the header has scrolled under it.
+// The top bar turns pale once the title card has scrolled up under it.
 const bar = $(".top");
-new IntersectionObserver(([e]) => { bar.classList.toggle("solid", !e.isIntersecting); }, { rootMargin: "-68px 0px 0px 0px" }).observe($(".hero"));
+new IntersectionObserver(([e]) => { bar.classList.toggle("solid", !e.isIntersecting); }, { rootMargin: -bar.offsetHeight + "px 0px 0px 0px" }).observe($(".hero"));
+// The round WhatsApp button shows only while no "join Khadija" pill is on screen: past the title card, and away from the footer's.
+const waFab = $(".wa-fab"), pills = new Set();
+const pillWatch = new IntersectionObserver(es => {
+  es.forEach(e => e.isIntersecting ? pills.add(e.target) : pills.delete(e.target));
+  waFab.hidden = pills.size > 0;
+});
+pillWatch.observe($(".scene"));
+pillWatch.observe($(".foot .join"));
 
 try { lang = localStorage.getItem("lang") || ""; } catch (_) { lang = ""; }
 if (!LANGS[lang]) lang = "ar"; // Arabic first; a visitor's own choice is remembered.
